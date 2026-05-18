@@ -16,12 +16,20 @@
     
         <header>
             <img class="logo" src="img/logo.png" alt="logo" width="70px">
-            <button class="bouton2">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
-                </svg>
-                Se connecter
-            </button>
+            <div style="display: flex; gap: 10px; margin-left: auto;">
+                <button class="bouton2" onclick="window.location.href='/reception'">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/>
+                    </svg>
+                    Boîte de réception
+                </button>
+                <button class="bouton2" onclick="window.location.href='/logout'">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/>
+                    </svg>
+                    Se déconnecter
+                </button>
+            </div>
         </header>
 
   <div class="container">
@@ -32,7 +40,7 @@
       mieux dans l'établissement.
     </p>
     <form id="contactForm">
-      <div class="form-group">
+      <div class="form-group" id="texte_name">
         <label>Êtes-vous :</label>
         <div class="radio-group">
           <input type="radio" id="anonymous" name="mode" value="anonyme" checked>
@@ -60,43 +68,7 @@
     <div id="feedback" class="message"></div>
   </div>
 
-  <script>
-    const form = document.getElementById('contactForm');
-    const nameInput = document.getElementById('nameInput');
-    const feedback = document.getElementById('feedback');
-
-    document.querySelectorAll('input[name="mode"]').forEach(radio => {
-      radio.addEventListener('change', function() {
-        nameInput.style.display = this.value === 'identifie' ? 'block' : 'none';
-      });
-    });
-
-    form.addEventListener('submit', function(e) {
-      e.preventDefault();
-
-      const mode = document.querySelector('input[name="mode"]:checked').value;
-      const name = document.getElementById('name').value.trim();
-      const message = document.getElementById('message').value.trim();
-
-      if (message === '') {
-        feedback.textContent = 'Veuillez écrire un message avant d\'envoyer.';
-        feedback.style.display = 'block';
-        return;
-      }
-
-      feedback.textContent = 'Merci ! Votre message a bien été envoyé aux administrateurs.';
-      feedback.style.display = 'block';
-
-      console.log({
-        mode: mode,
-        nom: mode === 'identifie' ? name : 'Anonyme',
-        message: message,
-        date: new Date().toLocaleString()
-      });
-
-      form.reset();
-      nameInput.style.display = 'none';
-    });
+  <script src = "/scripts/formulaire.js">
   </script>
 </body>
 </html>

@@ -135,7 +135,11 @@ app.get('/reception', checkAuthenticated, (req, res) => {
 });
 
 app.get('/form', checkAuthenticated, (req, res) => {
-    res.sendFile(path.join(publicDir, 'form.html'));
+    res.sendFile(path.join(publicDir, 'formulaire.html'));
+});
+
+app.get('/formulaire', checkAuthenticated, (req, res) => {
+    res.sendFile(path.join(publicDir, 'formulaire.html'));
 });
 
 const submissions = [];
