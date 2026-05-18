@@ -5,7 +5,6 @@ const error = document.querySelector(".error-msg")
 const radio = document.getElementById("radio_option")
 const form = document.querySelector("#contactForm")
 const message = document.getElementById("message")
-const feedback = document.getElementById("feedback")
 const anonyme = document.getElementById("anonymous")
 
 identifie.addEventListener("click", function () {
@@ -21,43 +20,35 @@ anonyme.addEventListener("click", function () {
 
 
 async function postData(data) {
-    const donnee = await fetch('/form', {
-        method: 'POST',
+    const donnee = await fetch("https://serveur-test-9ezd.onrender.com/", {
+        method: "POST",
         headers: {
-            'Content-Type': 'application/json'
+            "content-type": "application/json"
         },
-        body: JSON.stringify(data)
-    });
-    const json = await donnee.json();
-    console.log(json);
-    return json;
-}
+        body: {
+            "data": JSON.stringify(data)
+        }
+    })
+    const json = await donnee.json()
+    console.log(json)
 
+    return json
+
+}
 
 form.addEventListener("submit", async (e) => {
 
     e.preventDefault()
     const data = Object.fromEntries(new FormData(form))
-    if ((data.mode == "anonyme_value" && data.message != "") || (data.mode == "identifie" && data.name != "" && data.message != "")) {
+    if ((data.mode == "anonyme" && data.message != "") || (data.mode == "identifie" && data.name != "" && data.message != "")) {
         console.log(data)
-        const res = await postData({...data, date: new Date().toISOString()})
-        if (res && res.status === 'success') {
-            message.value = ""
-            text_name.value = ""
-            feedback.textContent = 'Message envoyé avec succès.'
-            feedback.style.display = 'block'
-            feedback.style.color = '#008279'
-            error.style.display = "none"
-        } else {
-            error.style.display = "inline-block"
-            error.textContent = "Erreur lors de l'envoi. Réessayez."
-            feedback.style.display = 'none'
-        }
+        const res = await postData({ ...data, date: new Date() })
+        message.value = ""
+        text_name.value = ""
+        error.style.display = "none"
     }
     else {
         error.style.display = "inline-block"
         error.textContent = "Veuillez renseignez tous les champs"
-        feedback.style.display = 'none'
-
     }
 })
